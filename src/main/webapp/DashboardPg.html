@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="DashboardPg.css">
+    <title>StocksDB</title>
+
+</head>
+<body>
+    
+    <div class="title-div">
+            <img src="title.png" alt="">
+    </div>
+
+    <div class="second-header">
+        <div class="left-header">
+            <div class="option-div">
+                <button class="option" id="dashboardOpt"  onclick="ShowDashboard(),ShowDashTable(),ShowDashChart(),ShowDashGraph(),ShowDashSales(),SelectDashboard()">DASHBOARD</button>
+            </div>
+            <div class="option-div">
+                <button class="option" id="purchaseOpt" onclick="ShowPurchase(),SelectPurchase()">PURCHASE</button>
+            </div>
+            <div class="option-div">
+                <button class="option" id="salesOpt" onclick="ShowSale(),SelectSales()">SALES</button>
+            </div>
+        </div>
+        <div class="middle-header"></div>
+        <div class="right-header">
+            <input type="text" placeholder="Search" class="search-bar" id="searchBar">
+            <button class="search-button" onclick="SearchData()"><img src="search.png" class="search-icon"></button>
+            <button class="profile-button">
+                <img src="logo.png" class="profile-pic">
+            </button>
+        </div>
+    </div>
+
+    <div class="content-div" id="content-div">
+        <div class="content-div-left">
+            <div class="mothly-sale-div">
+                <div class="monthly-sale-box">
+                    <div class="box-title-div">
+                        <div class="box-title-left">
+                            <h3 class="box-title">Total Revenue</h3>
+                            <p class="box-month" id="boxMonth1">March</p>
+                        </div>
+                        <div class="box-title-img">
+                            <img src="graph.png" alt="">
+                        </div>
+                    </div>
+                    <div class="amount-div">
+                        <p class="amount" id="boxAmount1">$12,467</p>
+                    </div>
+                </div>
+                <div class="monthly-sale-box">
+                    <div class="box-title-div">
+                        <div class="box-title-left">
+                            <h3 class="box-title">Total Revenue</h3>
+                            <p class="box-month" id="boxMonth2">March</p>
+                        </div>
+                        <div class="box-title-img">
+                            <img src="graph.png" alt="">
+                        </div>
+                    </div>
+                    <div class="amount-div">
+                        <p class="amount" id="boxAmount2">$12,467</p>
+                    </div>
+                </div>
+                <div class="monthly-sale-box">
+                    <div class="box-title-div">
+                        <div class="box-title-left">
+                            <h3 class="box-title">Total Revenue</h3>
+                            <p class="box-month" id="boxMonth3">March</p>
+                        </div>
+                        <div class="box-title-img">
+                            <img src="graph.png" alt="">
+                        </div>
+                    </div>
+                    <div class="amount-div">
+                        <p class="amount" id="boxAmount3">$12,467</p>
+                    </div>
+                </div>
+                
+                
+               
+            </div>
+            <div class="sales-table-div" >
+                <table id="dashboard-table">
+                    <caption><h3>Sales Table</h3></caption>
+                    <tr>
+                        <th>Material ID</th>
+                        <th>Material Name</th>
+                        <th>Buyer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="content-div-right">
+            <div class="pie-chart-div">
+                <div class="stats">
+                    <h2 class="chart-heading">Sales Expenditure</h2>
+                    <div class="chart-details">
+                        <ul>
+                            <li>Purchase : <span id="purchaseAmount"></span>Rs</li>
+                            <li>Sales : <span id="salesAmount"></span>Rs</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="dough-chart-div">
+                    <canvas class="doughnut-chart" id="myChart"></canvas>
+                </div>                    
+            </div>
+            <div class="graph-div">
+                <h2 class="chart-heading">Monthly Sales</h2>
+                <div class="line-chart-div">
+                    <canvas class="line-chart" id="lineChart" width="650px" height="250px"></canvas>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <div class="table-content-div" id="Purtable-content-div">
+        <div class="operations-header-div" id="operations-header-div">
+            <div class="left-operations-div">
+                <button class="operations-button" onclick="ShowPurTable(),SelectDisplay()" id="displayButton">Display Data<img src="computer.png" class="operations-img"></button>
+                <button class="operations-button" onclick="ShowPurInsert(),SelectEntry()" id="entryButton">Entry Data<img src="data-collection.png" class="operations-img"></button>
+              	<div></div>
+            </div>
+            <div class="right-operations-div">
+                <div class="operations-button" onclick="DeletePurData()">Delete Data<img src="delete.png" class="operations-img"></div>
+            </div>
+        </div>
+        
+        <div class="insert-data-div" id="purTableInsert">
+            <div class="insert-data-main-heading">
+                <h1>Purchase form</h1>
+            </div>            
+            <h2></h2>
+            <h2></h2>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Material ID</div>
+                <input type="text" class="insert-data" id="purMid">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Material name</div>
+                <input type="text" class="insert-data" id="purMName">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Bill number</div>
+                <input type="text" class="insert-data" id="purBillNum">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Bill date</div>
+                <input type="text" class="insert-data" id="purBillDate">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Supplier name</div>
+                <input type="text" class="insert-data" id="purSupName">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">GST number</div>
+                <input type="text" class="insert-data" id="purGSTNum">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Quantity</div>
+                <input type="text" class="insert-data" id="purQty">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Rate/unit</div>
+                <input type="text" class="insert-data" id="purRPU">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Tax amount</div>
+                <input type="text" class="insert-data" id="purTaxAmt">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">CGST percentage</div>
+                <input type="text" class="insert-data" id="purCGSTper">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">CGST amount</div>
+                <input type="text" class="insert-data" id="purCGSTamt">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">SGST percentage</div>
+                <input type="text" class="insert-data" id="purSGSTper">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">SGST amount</div>
+                <input type="text" class="insert-data" id="purSGSTamt">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Total GST amount</div>
+                <input type="text" class="insert-data" id="purTotalGST">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Invoice amount</div>
+                <input type="text" class="insert-data" id="purInvoiceAmt">
+            </div>
+            <div></div>
+            <div class="save-div">
+                <button class="save-button" id="purSaveButton" onclick="SavePurInsert()">SAVE</button>
+            </div>
+            <div></div>
+        </div>
+        <div class="table-div" id="purtable-div">
+            <table class="PurSale-table" id="purchase-table">
+                <caption>Purchase Table</caption>
+                <tr>
+                    <th><input type="checkbox"></th>
+                    <th>Material ID</th>
+                    <th>Material Name</th>
+                    <th>Bill No.</th>
+                    <th>Bill Date</th>
+                    <th>Supplier Name</th>
+                    <th>GST No.</th>
+                    <th>Quantity</th>
+                    <th>Rate P/U</th>
+                    <th>Taxable Amt</th>
+                    <th>CGST %</th>
+                    <th>CGST Amt</th>
+                    <th>SGST %</th>
+                    <th>SGST Amt</th>
+                    <th>Total GST</th>
+                    <th>Invoice Amt</th>
+                </tr>
+                
+            </table>
+        </div>
+    </div>
+
+    <div class="table-content-div" id="Saletable-content-div">
+        <div class="operations-header-div" id="operations-header-div">
+            <div class="left-operations-div">
+                <button class="operations-button" onclick="ShowSaleTable(),SelectDisplay()" id="displayButton">Display Data<img src="computer.png" class="operations-img"></button>
+                <button class="operations-button" onclick="ShowSaleInsert(),SelectEntry()" id="entryButton">Entry Data<img src="data-collection.png" class="operations-img"></button>
+            	<div></div>
+            </div>
+            <div class="right-operations-div">
+                <div class="operations-button" onclick="DeleteSaleData()">Delete Data<img src="delete.png" class="operations-img"></div>
+            </div>
+        </div>
+        <div class="insert-data-div" id="saleTableInsert">
+            <div class="insert-data-main-heading">
+                <h1>Sales form</h1>
+            </div>            
+            <h2></h2>
+            <h2></h2>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Material ID</div>
+                <input type="text" class="insert-data" id="saleMid">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Material name</div>
+                <input type="text" class="insert-data" id="saleMName">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Invoice number</div>
+                <input type="text" class="insert-data" id="saleInvoiceNum">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Invoice date</div>
+                <input type="text" class="insert-data" id="saleInvoiceDate">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Buyer name</div>
+                <input type="text" class="insert-data" id="saleBuyerName">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">GST number</div>
+                <input type="text" class="insert-data" id="saleGSTNum">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">CGST percentage</div>
+                <input type="text" class="insert-data" id="saleCGSTper">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">CGST amount</div>
+                <input type="text" class="insert-data" id="saleCGSTamt">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">SGST percentage</div>
+                <input type="text" class="insert-data" id="saleSGSTper">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">SGST amount</div>
+                <input type="text" class="insert-data" id="saleSGSTamt">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Total GST amount</div>
+                <input type="text" class="insert-data" id="saleTotalGST">
+            </div>
+            <div class="insert-data-box">
+                <div class="insert-data-heading">Invoice amount</div>
+                <input type="text" class="insert-data" id="saleInvoiceAmt">
+            </div>
+            <div></div>
+            <div class="save-div">
+                <button class="save-button" onclick="SaveSaleInsert()">SAVE</button>
+            </div>
+            <div></div>
+        </div>
+        <div class="table-div" id="saletable-div">
+            <table class="PurSale-table" id="sale-table">
+                <caption>Sales Table</caption>
+                <tr>
+                    <th><input type="checkbox"></th>
+                    <th>Material ID</th>
+                    <th>Material Name</th>
+                    <th>Invoice No.</th>
+                    <th>Invoice Date</th>
+                    <th>Buyer</th>
+                    <th>GST No.</th>
+                    <th>CGST %</th>
+                    <th>CGST Amt</th>
+                    <th>SGST %</th>
+                    <th>SGST Amt</th>
+                    <th>Total GST</th>
+                    <th>Invoice Amt</th>
+                </tr>
+                
+            </table>
+        </div>
+    </div>
+    <script src="Dashboard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

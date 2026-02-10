@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>StocksDB</title>
+<link rel="stylesheet" href="LoginPg.css">
+<script src="LoginPg.js"></script>
+</head>
+<body>
+	
+    <div class="frame">
+        <div class="left">
+            <img class="login_pic" src="title.png" alt="">
+        </div>
+        <div class="right_signup" id="up">
+            <div class="right_heading">
+                <p class="create_account" id="signup">Create Account</p>
+            </div>
+            <div class="right_textboxes">
+                <input class="textbox" id="Uusername" type="username" name="user" placeholder="Username">
+                <input class="textbox" id="Upassword" type="password" name="pass1" placeholder="Password">
+                <input class="textbox" id="UCpassword" type="password" name="pass" placeholder="Confirm password">
+            </div>
+            <div>
+                <button class="submit" onclick="signUp()">Submit</button>
+            </div>
+            <div class="right_p">
+                <p class="already_q">Already have Account?<span class="sign_in" onclick="loginSignIn()">  Sign In</span></p>
+            </div>
+        </div>
+        <div class="right_signin" id="in">
+            <div class="right_heading">
+                <p class="create_account">Sign In</p>
+            </div>
+            <div class="right_textboxes">
+                <input class="textbox" id="Iusername" type="username" placeholder="Username">
+                <input class="textbox" id="Ipassword" type="password" placeholder="Password">
+            </div>
+            <div>
+                <button class="submit" onclick="signIn()">Submit</button>
+            </div>
+            <div class="right_p">
+                <p class="already_q">Don't have Account?<span class="sign_in" onclick="loginSignUp()">  Sign Up</span></p>
+            </div>
+        </div>
+    </div>
+    <div class="error" id="error"></div>
+<script src="LoginPg.js"></script>
+</body>
+</html>
